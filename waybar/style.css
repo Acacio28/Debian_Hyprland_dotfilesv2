@@ -213,19 +213,40 @@ transition: all 0.2s ease;
 #memory    { color: @color6; }
 #pulseaudio.muted { color: @color8; }
 
-/* ── WINDOW MODULE ────────────────────────────── */
-#window,
-window#waybar.empty #window,
-window#waybar.solo #window,
-window#waybar.floating #window,
-window#waybar.fullscreen #window {
-    border: none;
-    background: transparent;
+/* ── TASKBAR ──────────────────────────────────── */
+#taskbar {
+    background: @background;
+    border: 0px solid @color8;
+    border-radius: 17px;
+    padding: 1px 8px;
+    margin: 4px 2px;
 }
 
-#window {
-    color: @color8;
-    font-size: 11px;
+/* hilang total saat tidak ada window terbuka (kaya cava silent) */
+#taskbar.empty {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+#taskbar button {
+    background: transparent;
+    color: @foreground;
+    border-radius: 15px;
+    padding: 4px 6px;
+    margin: 0 2px;
+    transition: all 0.2s ease;
+}
+
+#taskbar button:hover {
+    background: @color8;
+}
+
+#taskbar button.active {
+    background: @foreground;
+    color: @background;
 }
 
 /* ── BLINK ANIMATION ──────────────────────────── */
