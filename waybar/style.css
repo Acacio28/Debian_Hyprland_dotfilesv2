@@ -157,7 +157,7 @@ transition: all 0.2s ease;
     border: none;
     padding: 4px 12px;
     font-size: 10px;
-    letter-spacing: 1px;
+    letter-spacing: -1px;
     margin: 4px 2px;
 }
 

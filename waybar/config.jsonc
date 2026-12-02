@@ -5,12 +5,12 @@
     "reload_style_on_change": true,
 
     "modules-left": [
-        "clock",
         "battery",
         "custom/swaync",
         "tray",
         "backlight",
-        "pulseaudio"
+        "pulseaudio",
+         "clock"
     ],
     "modules-center": [
         "hyprland/workspaces"
