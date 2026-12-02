@@ -7,10 +7,10 @@ UserConfigs = os.getenv("HOME") .. "/.config/hypr/UserConfigs"
 dofile(UserConfigs .. "/01-UserDefaults.lua")
 
 hl.bind(mainMod .. " + D",            hl.dsp.exec_cmd("pkill rofi || true && rofi -show drun -modi drun,filebrowser,run,window"))
-hl.bind(mainMod .. " + B",            hl.dsp.exec_cmd('xdg-open "https://"'))
+hl.bind(mainMod .. " + B",            hl.dsp.exec_cmd('chromium'))
 hl.bind(mainMod .. " + Return",       hl.dsp.exec_cmd(term))
 hl.bind(mainMod .. " + E",            hl.dsp.exec_cmd(files))
-hl.bind("SUPER + SHIFT + P",          hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/menu-simple.sh"))
+hl.bind("SUPER + SHIFT + P",          hl.dsp.exec_cmd(scriptsDir .. "/PowerMenu.sh"))
 hl.bind("SUPER + SHIFT + X",          hl.dsp.exec_cmd("hyprctl clients -j | jq -r '.[].address' | while read addr; do hyprctl dispatch closewindow address:$addr; done"))
 
 hl.bind(mainMod .. " + H",            hl.dsp.exec_cmd(scriptsDir .. "/KeyHints.sh"))
@@ -60,7 +60,7 @@ hl.bind(mainMod .. " + CTRL + F12", hl.dsp.workspace.move({ monitor = "d" }))
 
 hl.bind("SUPER + A", hl.dsp.exec_cmd("hyprctl dispatch hyprexpo:expo toggle"))
 
-hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(scriptsDir .. "/Wlogout.sh"))
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(scriptsDir .. "/PowerMenu.sh"))
 
 -- hyprgrass 3-finger swipe gestures (re-registered on every config reload;
 -- hyprgrass clears its internal binds on preReload so nothing duplicates)

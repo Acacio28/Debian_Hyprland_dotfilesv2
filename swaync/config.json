@@ -70,7 +70,7 @@
       "actions": [
         {
           "label": "󰐥",
-          "command": "bash -c $HOME/.config/hypr/scripts/Wlogout.sh",
+          "command": "bash -c $HOME/.config/hypr/scripts/PowerMenu.sh",
           "type": "shutdown"
         },
         {
