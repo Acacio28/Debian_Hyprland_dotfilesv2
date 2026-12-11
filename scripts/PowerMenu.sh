@@ -10,13 +10,12 @@ if pgrep -x rofi >/dev/null 2>&1; then
     pkill -x rofi
     exit 0
 fi
-
+SHUTDOWN="󰐥 Shutdown"
 LOCK="󰌾 Lock"
 LOGOUT="󰍃 Logout"
 SUSPEND="󰒲 Suspend"
 HIBERNATE="󰋣 Hibernate"
 REBOOT="󰜉 Reboot"
-SHUTDOWN="󰐥 Shutdown"
 
 # Compact uptime: "3 hours, 5 minutes" -> "3h 5m"
 uptime_short() {
@@ -59,15 +58,15 @@ rofi_cmd() {
 
 run_rofi() {
     printf '%s\n%s\n%s\n%s\n%s\n%s\n' \
-        "$LOCK" "$LOGOUT" "$SUSPEND" "$HIBERNATE" "$REBOOT" "$SHUTDOWN" | rofi_cmd
+        "$SHUTDOWN" "$LOGOUT" "$SUSPEND" "$HIBERNATE" "$REBOOT" "$LOCK" | rofi_cmd
 }
 
 # ---------- confirmation ----------
 confirm_cmd() {
     local action="$1"
     rofi -dmenu \
-        -mesg "Are you sure you want to ${action}?" \
-        -selected 1 \
+        -mesg "Tebes hakarak hamate/${action}?" \
+        -selected-row 1 \
         -theme-str 'window { width: 380px; }' \
         -theme-str 'mainbox { margin: 30px; children: [ "message", "listview" ]; }' \
         -theme-str 'listview { columns: 2; lines: 1; fixed-height: false; spacing: 12px; }' \
@@ -80,7 +79,7 @@ confirm_cmd() {
 
 confirm_run() {
     local action="$1" cmd="$2"
-    if [[ "$(printf 'Yes\nNo\n' | confirm_cmd "$action")" == "Yes" ]]; then
+    if [[ "$(printf 'Hakarak\nLakohi\n' | confirm_cmd "$action")" == "Hakarak" ]]; then
         eval "$cmd"
     fi
 }
